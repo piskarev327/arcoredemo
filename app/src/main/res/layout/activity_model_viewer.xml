@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E1E1E">
+
+    <!-- Верхний черный прямоугольник -->
+    <LinearLayout
+        android:id="@+id/topBlackLayout"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:background="#FF000000"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Кнопка назад в главное меню -->
+        <ImageButton
+            android:id="@+id/btnBackToMenu"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="24dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="В главное меню"
+            android:scaleType="centerInside"
+            android:src="@drawable/btn_ar_back"
+            android:layout_gravity="center_vertical" />
+
+        <!-- Номер модели в группе -->
+        <TextView
+            android:id="@+id/modelInfoText"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="1/1"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp" />
+
+    </LinearLayout>
+
+    <!-- Нижний черный прямоугольник -->
+    <LinearLayout
+        android:id="@+id/bottomBlackLayout"
+        android:layout_width="0dp"
+        android:layout_height="201dp"
+        android:background="#FF000000"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Кнопки будут размещены поверх этого layout -->
+
+    </LinearLayout>
+
+    <!-- SceneView для 3D модели -->
+    <com.google.ar.sceneform.SceneView
+        android:id="@+id/arSceneView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/topBlackLayout"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Сообщение о загрузке модели -->
+    <TextView
+        android:id="@+id/loadingTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:background="#80000000"
+        android:padding="16dp"
+        android:text="Модель загружается"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/topBlackLayout" />
+
+    <!-- Ползунок масштабирования -->
+    <LinearLayout
+        android:id="@+id/linearLayout3"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="#80000000"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="12dp"
+            android:text="Масштаб:"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <SeekBar
+            android:id="@+id/scaleSeekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+    <!-- Кнопка сброса вида -->
+    <ImageButton
+        android:id="@+id/btnReset"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Сбросить вид"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu_revert2"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.955"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.892" />
+
+    <!-- Основные кнопки управления -->
+
+    <!-- Кнопка пересканирования -->
+    <ImageButton
+        android:id="@+id/btnAgain"
+        android:layout_width="315dp"
+        android:layout_height="70dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Пересканировать"
+        android:scaleType="centerInside"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintVertical_bias="0.793"
+        app:srcCompat="@drawable/re_scan2" />
+
+    <!-- Кнопка просмотра модели -->
+    <ImageButton
+        android:id="@+id/btnViewer"
+        android:layout_width="180dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Просмотр модели"
+        android:scaleType="centerInside"
+        app:layout_constraintBottom_toBottomOf="@+id/bottomBlackLayout"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.848"
+        app:srcCompat="@drawable/ic_menu_close_clear_cancel2" />
+
+    <!-- Кнопка закрытия -->
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="180dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Закрыть"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu_close_clear_cancel2"
+        app:layout_constraintBottom_toBottomOf="@+id/btnViewer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/btnViewer"
+        android:visibility="gone" />
+
+    <!-- Кнопки навигации по моделям -->
+    <ImageButton
+        android:id="@+id/btnLeft"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Предыдущая модель"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/btnAgain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.046"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintVertical_bias="1.0"
+        app:srcCompat="@drawable/btn_ar_back" />
+
+    <ImageButton
+        android:id="@+id/btnRight"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Следующая модель"
+        android:padding="8dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/btnAgain"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.953"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/bottomBlackLayout"
+        app:layout_constraintVertical_bias="1.0"
+        app:srcCompat="@drawable/btn_ar_next" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

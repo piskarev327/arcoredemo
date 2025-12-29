@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF7E1"
+    android:padding="16dp">
+
+    <!-- Индикатор прогресса (точки) -->
+    <LinearLayout
+        android:id="@+id/indicatorLayout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Кнопка закрытия (крестик) - ВСЕГДА ВИДИМА НА ВСЕХ СЛАЙДАХ -->
+    <ImageButton
+        android:id="@+id/btnClose"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="16dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Закрыть"
+        android:scaleType="centerInside"
+        android:src="@drawable/krest"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/indicatorLayout" />
+
+    <!-- Центральное изображение инструкции - ФИКСИРОВАННЫЙ РАЗМЕР -->
+    <ImageView
+        android:id="@+id/ivInstruction"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:adjustViewBounds="true"
+        android:contentDescription="Изображение инструкции"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toTopOf="@+id/tvDescription"
+        app:layout_constraintDimensionRatio="4:5"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnClose"
+        app:layout_constraintWidth_default="percent"
+        app:layout_constraintWidth_percent="0.8"
+        app:maxHeight="500dp" />
+
+    <!-- Текст описания - ВЫРАВНИВАНИЕ ПО ЛЕВОМУ КРАЮ И УВЕЛИЧЕННЫЙ РАЗМЕР -->
+    <TextView
+        android:id="@+id/tvDescription"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="32dp"
+        android:gravity="start"
+        android:text="Описание текущего шага инструкции"
+        android:textColor="#000000"
+        android:textSize="22sp"
+        android:textStyle="normal"
+        android:lineSpacingExtra="4sp"
+        app:layout_constraintBottom_toTopOf="@+id/btnPrev"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Кнопка "Назад" -->
+    <ImageButton
+        android:id="@+id/btnPrev"
+        android:layout_width="74dp"
+        android:layout_height="74dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Предыдущий слайд"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_prev"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.95" />
+
+    <!-- Кнопка "Вперед" / "Готово" -->
+    <ImageButton
+        android:id="@+id/btnNext"
+        android:layout_width="237dp"
+        android:layout_height="74dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Следующий слайд"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_next"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.95" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

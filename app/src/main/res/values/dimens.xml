@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Размеры для индикаторов слайдов инструкции -->
+    <dimen name="indicator_size">12dp</dimen>
+    <dimen name="indicator_margin">8dp</dimen>
+
+    <!-- Дополнительные размеры для инструкции -->
+    <dimen name="instruction_image_margin">32dp</dimen>
+    <dimen name="instruction_text_margin">16dp</dimen>
+    <dimen name="navigation_button_size">64dp</dimen>
+</resources>

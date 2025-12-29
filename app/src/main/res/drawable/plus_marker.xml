@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Зеленый круг -->
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#4CAF50" />
+            <size android:width="64dp" android:height="64dp" />
+        </shape>
+    </item>
+
+    <!-- Горизонтальная линия плюса -->
+    <item android:top="30dp" android:bottom="30dp" android:left="15dp" android:right="15dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <size android:height="4dp" />
+        </shape>
+    </item>
+
+    <!-- Вертикальная линия плюса -->
+    <item android:left="30dp" android:right="30dp" android:top="15dp" android:bottom="15dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <size android:width="4dp" />
+        </shape>
+    </item>
+
+</layer-list>
